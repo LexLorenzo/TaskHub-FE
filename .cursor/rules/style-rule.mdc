@@ -1,0 +1,136 @@
+---
+description: Ensure all styling uses Tailwind CSS utility classes instead of custom CSS
+globs: **/*.{vue,js,ts,jsx,tsx}
+alwaysApply: true
+---
+# Tailwind CSS Usage Rule
+
+All styling in this project MUST use Tailwind CSS utility classes. Custom CSS should be avoided unless absolutely necessary.
+
+## Guidelines
+
+1. **Always use Tailwind utility classes** for styling elements
+2. **Avoid custom CSS** unless Tailwind doesn't provide the needed functionality
+3. **Use Tailwind's responsive prefixes** (sm:, md:, lg:, xl:, 2xl:) for responsive design
+4. **Leverage Tailwind's state variants** (hover:, focus:, active:, etc.)
+5. **Use Tailwind's color palette** and spacing scale consistently
+
+## Examples
+
+### ✅ Good Examples
+
+```vue
+<template>
+  <div class="bg-white shadow-lg rounded-lg p-6 mb-4">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">Task Title</h2>
+    <p class="text-gray-600 mb-4">Task description goes here</p>
+    <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors">
+      Complete Task
+    </button>
+  </div>
+</template>
+```
+
+```vue
+<template>
+  <div class="flex flex-col md:flex-row gap-4 p-4">
+    <div class="w-full md:w-1/2 bg-gray-100 rounded-lg p-4">
+      <h3 class="text-lg font-semibold text-gray-800">Left Column</h3>
+    </div>
+    <div class="w-full md:w-1/2 bg-gray-100 rounded-lg p-4">
+      <h3 class="text-lg font-semibold text-gray-800">Right Column</h3>
+    </div>
+  </div>
+</template>
+```
+
+### ❌ Bad Examples
+
+```vue
+<template>
+  <div class="custom-card">
+    <h2 class="custom-title">Task Title</h2>
+    <p class="custom-description">Task description goes here</p>
+    <button class="custom-button">Complete Task</button>
+  </div>
+</template>
+
+<style scoped>
+.custom-card {
+  background: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.custom-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 16px;
+}
+
+.custom-description {
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.custom-button {
+  background-color: #3b82f6;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.custom-button:hover {
+  background-color: #2563eb;
+}
+</style>
+```
+
+## Common Tailwind Patterns
+
+### Layout
+- `flex`, `grid`, `block`, `inline-block`
+- `justify-center`, `items-center`, `justify-between`
+- `w-full`, `h-full`, `min-h-screen`
+
+### Spacing
+- `p-4`, `px-6`, `py-2`, `m-4`, `mx-auto`
+- `gap-4`, `space-x-4`, `space-y-2`
+
+### Colors
+- `bg-white`, `bg-gray-100`, `bg-blue-500`
+- `text-gray-800`, `text-white`, `text-red-500`
+- `border-gray-300`, `border-blue-500`
+
+### Typography
+- `text-sm`, `text-lg`, `text-2xl`
+- `font-normal`, `font-semibold`, `font-bold`
+- `text-center`, `text-left`, `text-right`
+
+### Responsive Design
+- `sm:text-lg`, `md:flex-row`, `lg:w-1/2`
+- `xl:px-8`, `2xl:max-w-7xl`
+
+### States
+- `hover:bg-blue-600`, `focus:ring-2`, `active:scale-95`
+- `disabled:opacity-50`, `disabled:cursor-not-allowed`
+
+## When Custom CSS is Acceptable
+
+Only use custom CSS in these specific cases:
+1. **Complex animations** that Tailwind doesn't support
+2. **Third-party component styling** that can't be overridden with utilities
+3. **CSS Grid layouts** with complex positioning
+4. **Custom properties (CSS variables)** for dynamic theming
+
+## Enforcement
+
+- All new components MUST use Tailwind classes
+- Existing custom CSS should be gradually migrated to Tailwind
+- Code reviews should flag any new custom CSS usage
+- Use Tailwind's `@apply` directive sparingly and only for repeated patterns
